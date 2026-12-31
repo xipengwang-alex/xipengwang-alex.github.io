@@ -22,7 +22,7 @@ summary: "An automated Python CLI pipeline combining Selenium browser capture an
 
 **Audit Automate** is an end-to-end Python command-line pipeline designed to automate quality assurance audits of e-commerce product listings across **Home Depot** and **Lowe's**. Given a list of product URLs, the tool captures visual and textual listing data, evaluates compliance using multimodal AI, and outputs structured CSV reports.
 
-### Pipeline Architecture
+## Pipeline Architecture
 
 1. **Automated Browser Capture (`Selenium` + `undetected-chromedriver`)**:
    - Automatically detects the target retailer (`Home Depot` or `Lowe's`) from each product URL.
@@ -34,7 +34,7 @@ summary: "An automated Python CLI pipeline combining Selenium browser capture an
 3. **Structured CSV Consolidation & Reporting**:
    - Merges AI evaluation results into a consolidated CSV report, maps source product URLs, normalizes analysis outputs, and produces run-level pass/fail execution summaries.
 
-### Tech Stack
+## Tech Stack
 
 - **Language & CLI**: Python, `argparse`, `python-dotenv`, `csv`
 - **Browser Automation**: Selenium, `undetected-chromedriver`

@@ -76,7 +76,7 @@ layout: home
       </div>
       <div class="col-lg-9">
         {% for entry in site.data.bio.education %}
-          <div class="row mb-3 last-mb-0">
+          <div class="row{% unless forloop.last %} mb-3{% endunless %}">
             <div class="col-sm-8 col-md-9">
               <h3 class="h6 fw-semibold mb-1">{{ entry.institution }}</h3>
               <p class="mb-1">{{ entry.studyType }}{% if entry.area and entry.area != "" %} — {{ entry.area }}{% endif %}</p>

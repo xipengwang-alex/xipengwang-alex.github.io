@@ -23,7 +23,7 @@ summary: "A full-stack multi-organization resume book web application for Purdue
 
 **Purdue Resume Viewer** is a full-stack web application built for Purdue University's Data Mine Program and Actuarial Science Program. It gives corporate recruiters an intuitive portal to browse, filter, and inspect student resumes while giving students a guided workflow to publish and maintain their profiles.
 
-### Key Features
+## Key Features
 
 - **Multi-Organization Support**: Serves both Purdue Data Mine (`/data_mine`) and Purdue Actuarial Science (`/actuarial_science`) with organization-scoped MongoDB databases and program-specific profile schemas.
 - **Role-Based Authentication**: Separates student and recruiter workflows using JSON Web Tokens (JWT) and `bcryptjs` password hashing.
@@ -32,7 +32,7 @@ summary: "A full-stack multi-organization resume book web application for Purdue
   - *Actuarial Science profiles* track passed actuarial exams (P, FM, IFM, SRM, FAM, FAM-S, FAM-L, ALTAM, ASTAM, PA, MAS-I, MAS-II, CAS Exam 5, and CAS Exam 6), GPA, graduation term, class standing, work authorization/sponsorship, opportunity type, and resume PDFs.
 - **Recruiter Search, Sorting & Export**: Provides multi-criteria filtering (name, major, class year, passed exams, GPA, opportunity type, work authorization), sorting (graduation term, GPA, last name, upload date, exam count), filter/scroll state persistence, individual student profile pages, and `.xlsx` spreadsheet export powered by ExcelJS.
 
-### Tech Stack
+## Tech Stack
 
 - **Frontend**: React 18, React Router 6, Axios, `jwt-decode`, CSS
 - **Backend**: Node.js, Express, MongoDB / Mongoose, JWT, `bcryptjs`, Multer, ExcelJS

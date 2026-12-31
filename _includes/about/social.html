@@ -2,11 +2,37 @@
 {%- if include.url contains 'mailto:' -%}
   {%- assign is_mailto = true -%}
 {%- endif -%}
-<a href="{{ include.url }}" class="tf-social-link d-inline-flex align-items-center gap-2"{% unless is_mailto %} target="_blank" rel="noopener noreferrer"{% endunless %}{% unless include.label and include.label != "" %} aria-label="{{ include.aria_label | default: include.name | capitalize | escape }}"{% endunless %}>
+{%- assign has_label = false -%}
+{%- if include.label and include.label != "" -%}
+  {%- assign has_label = true -%}
+{%- endif -%}
+{%- assign raw_aria = include.aria_label | default: include.name -%}
+{%- assign raw_aria_down = raw_aria | downcase -%}
+{%- if raw_aria_down == 'github' -%}
+  {%- assign display_aria = 'GitHub' -%}
+{%- elsif raw_aria_down == 'linkedin' -%}
+  {%- assign display_aria = 'LinkedIn' -%}
+{%- elsif include.aria_label and include.aria_label != "" -%}
+  {%- assign display_aria = include.aria_label -%}
+{%- else -%}
+  {%- assign display_aria = include.name | capitalize -%}
+{%- endif -%}
+{%- assign computed_aria_label = "" -%}
+{%- if has_label -%}
+  {%- if include.aria_label and include.aria_label != "" -%}
+    {%- assign label_down = include.label | downcase -%}
+    {%- unless label_down contains raw_aria_down -%}
+      {%- assign computed_aria_label = display_aria | append: ": " | append: include.label -%}
+    {%- endunless -%}
+  {%- endif -%}
+{%- else -%}
+  {%- assign computed_aria_label = display_aria -%}
+{%- endif -%}
+<a href="{{ include.url }}" class="tf-social-link d-inline-flex align-items-center gap-2"{% unless is_mailto %} target="_blank" rel="noopener noreferrer"{% endunless %}{% if computed_aria_label != "" %} aria-label="{{ computed_aria_label | escape }}"{% endif %}>
   <svg class="tf-social" aria-hidden="true" focusable="false">
     <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#{{- include.name -}}"/>
   </svg>
-  {%- if include.label and include.label != "" -%}
+  {%- if has_label -%}
     <span>{{ include.label }}</span>
   {%- endif -%}
 </a>

@@ -19,8 +19,11 @@
 {%- endif -%}
 
 {%- if page.image and page.image != '' -%}
-  {%- assign img_path = page.image | remove_first: '/' -%}
-  {%- assign og_image = site.url | append: site.baseurl | append: '/' | append: img_path -%}
+  {%- if page.image contains '://' -%}
+    {%- assign og_image = page.image -%}
+  {%- else -%}
+    {%- assign og_image = page.image | absolute_url -%}
+  {%- endif -%}
 {%- endif -%}
 
 <!doctype html>
@@ -71,7 +74,7 @@
     <script async src="https://cdnjs.cloudflare.com/ajax/libs/mathjax/2.7.7/latest.js?config=TeX-MML-AM_CHTML"></script>
     {% endif %}
 
-    <title>{{ title }}</title>
+    <title>{{ title | escape }}</title>
 
     {% if jekyll.environment == 'production' %}
     <!-- Google tag (gtag.js) -->
