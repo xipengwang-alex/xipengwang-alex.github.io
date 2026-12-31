@@ -1,47 +1,62 @@
-<div style="background-color: var(--tf-page-bg-color)" class="bg-gradient py-3">
+<section class="tf-hero py-5">
   <div class="container">
-    <div class="row">
-      <div class="col-lg-4">
-        <img width="300px" src="{{ site.data.bio.basics.picture }}" class="d-block mx-auto rounded-circle">
+    <div class="row align-items-center g-4 g-lg-5">
+      <div class="col-lg-4 text-center">
+        <img
+          src="{{ site.data.bio.basics.picture }}"
+          alt="Portrait of {{ site.data.bio.basics.name | escape }}"
+          width="240"
+          height="240"
+          class="img-fluid rounded-circle tf-avatar shadow-sm"
+        >
       </div>
-      <div class="col-lg-8">
-        <h1 class="display-4 text-center">{{ site.data.bio.basics.name }}</h1>
-        <p class="lead text-center">{{ site.data.bio.basics.label }}</p>
-        <p class="lead">{{ site.data.bio.basics.summary }}</p>
-        <hr class="my-4">
-        <p class="lead m-0">
-          Interests:
-          {% for interest in site.data.bio.interests %}
-          {{ interest.name }}{% if forloop.last != true %}, {% endif %}
-          {% endfor %}
-        </p>
-        <hr class="my-4">
-        <div class="row">
+      <div class="col-lg-8 text-center text-lg-start">
+        <h1 class="display-4 fw-bold mb-2">{{ site.data.bio.basics.name }}</h1>
+        <p class="lead tf-hero-subtitle mb-3">{{ site.data.bio.basics.label }}</p>
+        <p class="fs-5 tf-hero-summary mb-4">{{ site.data.bio.basics.summary }}</p>
 
-          {% if site.data.bio.basics.website %}
+        {% if site.data.bio.interests and site.data.bio.interests.size > 0 %}
+        <div class="mb-4">
+          <span class="small fw-semibold text-uppercase tf-muted-text d-block mb-2">Research &amp; Engineering Interests</span>
+          <div class="d-flex flex-wrap justify-content-center justify-content-lg-start gap-2">
+            {% for interest in site.data.bio.interests %}
+              <span class="badge rounded-pill tf-pill fw-medium">{{ interest.name }}</span>
+            {% endfor %}
+          </div>
+        </div>
+        {% endif %}
+
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start align-items-center gap-2 mb-4">
+          <a href="{{ '/projects/' | prepend: site.baseurl }}" class="btn btn-primary btn-sm px-3 py-2 fw-semibold">View Projects</a>
+          <a href="{{ '/resume.html' | prepend: site.baseurl }}" class="btn btn-sm tf-btn-outline px-3 py-2 fw-semibold">Resume</a>
+          <a href="{{ '/Xipeng_Wang_Resume.pdf' | prepend: site.baseurl }}" class="btn btn-sm tf-btn-outline px-3 py-2 fw-semibold d-inline-flex align-items-center gap-1" download>
+            <svg width="15" height="15" fill="currentColor" aria-hidden="true" focusable="false">
+              <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#download"/>
+            </svg>
+            <span>Download PDF</span>
+          </a>
+        </div>
+
+        <div class="d-flex flex-wrap justify-content-center justify-content-lg-start align-items-center gap-4 pt-2 border-top tf-hero-social-row">
+          {% if site.data.bio.basics.website and site.data.bio.basics.website != "" %}
             {% capture url %}{{ site.data.bio.basics.website }}{% endcapture %}
-            <div class="col text-center">
-              {% include about/social.html url=url name='house' %}
-            </div>
+            {% include about/social.html url=url name='house' aria_label='Website' %}
           {% endif %}
 
-          {% if site.data.bio.basics.email %}
+          {% if site.data.bio.basics.email and site.data.bio.basics.email != "" %}
             {% capture url %}mailto:{{ site.data.bio.basics.email }}{% endcapture %}
-            <div class="col text-center">
-              {% include about/social.html url=url name='envelope' %}
-            </div>
+            {% include about/social.html url=url name='envelope' aria_label='Email' %}
           {% endif %}
 
           {% for profile in site.data.bio.basics.profiles %}
-            {% capture url %}{{ profile.url }}{% endcapture %}
-            {% capture name %}{{ profile.network | downcase }}{% endcapture %}
-            <div class="col text-center">
-              {% include about/social.html url=url name=name %}
-            </div>
+            {% if profile.url and profile.url != "" %}
+              {% capture url %}{{ profile.url }}{% endcapture %}
+              {% capture name %}{{ profile.network | downcase }}{% endcapture %}
+              {% include about/social.html url=url name=name aria_label=profile.network %}
+            {% endif %}
           {% endfor %}
-
         </div>
       </div>
     </div>
   </div>
-</div>
+</section>

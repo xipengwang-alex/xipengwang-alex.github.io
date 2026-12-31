@@ -1,40 +1,535 @@
-/* Default theme. Simple, yet elegant. */
+/* Modernized TechFolio Default Theme — Light & Dark WCAG AA/AAA Tokens */
 
-/* Use Open Sans as the default sans serif font. */
-@import url("https://fonts.googleapis.com/css?family=Open+Sans:300,400,500,700|Source+Code+Pro:300,400,500,700");
+:root,
+[data-theme="light"] {
+  --bs-font-sans-serif: "Open Sans", system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+  --bs-font-monospace: "Source Code Pro", ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
 
-/* See https://getbootstrap.com/docs/5.2/customize/css-variables/#root-variables for variables to override. */
-:root {
-  --bs-font-sans-serif: "Open Sans", sans-serif;
-  --bs-link-color: var(--bs-blue);
-  --tf-pill-bg: var(--bs-gray);
-  --tf-icon-fill: var(--bs-gray);
-  --tf-icon-hover: var(--bs-gray-500);
-  --tf-page-bg-color: var(--bs-white);
-  --tf-footer-bg-color: var(--bs-gray-200);
-  --tf-projects-bg-color: var(--bs-gray-100);
+  --tf-page-bg-color: #ffffff;
+  --tf-projects-bg-color: #f8fafc;
+  --tf-navbar-bg-color: rgba(255, 255, 255, 0.94);
+  --tf-footer-bg-color: #f1f5f9;
+  --tf-card-bg-color: #ffffff;
+  --tf-surface-subtle: #f1f5f9;
+  --tf-border-color: #e2e8f0;
+
+  --tf-text-color: #0f172a;
+  --tf-muted-color: #475569;
+
+  --bs-body-bg: var(--tf-page-bg-color);
+  --bs-body-color: var(--tf-text-color);
+  --bs-border-color: var(--tf-border-color);
+  --bs-link-color: #0b5ed7;
+  --bs-link-hover-color: #084298;
+  --bs-primary: #0b5ed7;
+
+  --tf-pill-bg: #e2e8f0;
+  --tf-pill-color: #1e293b;
+  --tf-pill-hover-bg: #cbd5e1;
+  --tf-pill-active-bg: #0b5ed7;
+  --tf-pill-active-color: #ffffff;
+
+  --tf-icon-fill: #334155;
+  --tf-icon-hover: #0b5ed7;
+  --tf-card-shadow: 0 2px 8px rgba(15, 23, 42, 0.05);
+  --tf-card-shadow-hover: 0 10px 26px rgba(15, 23, 42, 0.12);
 }
 
-/* Format social media icons */
-.tf-social {
-  display: inline-block;
-  fill: var(--tf-icon-fill);
-  height: 1.5em;
-  vertical-align: -.1em;
-  width: 1.5em;
-  transition: 0.2s;
+[data-theme="dark"],
+[data-bs-theme="dark"] {
+  --tf-page-bg-color: #0f172a;
+  --tf-projects-bg-color: #111c33;
+  --tf-navbar-bg-color: rgba(11, 17, 32, 0.92);
+  --tf-footer-bg-color: #0b1120;
+  --tf-card-bg-color: #1e293b;
+  --tf-surface-subtle: #172033;
+  --tf-border-color: #334155;
+
+  --tf-text-color: #f1f5f9;
+  --tf-muted-color: #94a3b8;
+
+  --bs-body-bg: var(--tf-page-bg-color);
+  --bs-body-color: var(--tf-text-color);
+  --bs-border-color: var(--tf-border-color);
+  --bs-link-color: #60a5fa;
+  --bs-link-hover-color: #93c5fd;
+  --bs-primary: #2563eb;
+
+  --tf-pill-bg: #334155;
+  --tf-pill-color: #f1f5f9;
+  --tf-pill-hover-bg: #475569;
+  --tf-pill-active-bg: #2563eb;
+  --tf-pill-active-color: #ffffff;
+
+  --tf-icon-fill: #cbd5e1;
+  --tf-icon-hover: #60a5fa;
+  --tf-card-shadow: 0 2px 10px rgba(2, 6, 23, 0.35);
+  --tf-card-shadow-hover: 0 12px 28px rgba(2, 6, 23, 0.55);
 }
 
-.tf-social:hover {
-  fill: var(--tf-icon-hover);
+/* Base layout & typography */
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  background-color: var(--tf-page-bg-color);
+  color: var(--tf-text-color);
+  font-family: var(--bs-font-sans-serif);
+  line-height: 1.65;
+  -webkit-font-smoothing: antialiased;
 }
 
 a {
+  color: var(--bs-link-color);
   text-decoration: none;
 }
 
-/* Simplify the styling of the bottom of Essay cards. */
+a:hover {
+  color: var(--bs-link-hover-color);
+  text-decoration: underline;
+}
+
+a.btn,
+a.nav-link,
+a.navbar-brand,
+a.badge {
+  text-decoration: none;
+}
+
+a:focus-visible,
+button:focus-visible {
+  outline: 3px solid var(--bs-link-color);
+  outline-offset: 2px;
+  border-radius: 4px;
+}
+
+.tf-muted-text {
+  color: var(--tf-muted-color);
+}
+
+/* Skip link */
+.tf-skip-link:focus {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 2000;
+  padding: 0.5rem 1rem;
+  background-color: var(--tf-pill-active-bg);
+  color: var(--tf-pill-active-color);
+  border-radius: 0.375rem;
+  font-weight: 600;
+  text-decoration: none;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Header & Navigation */
+.tf-header {
+  background-color: var(--tf-navbar-bg-color);
+  border-color: var(--tf-border-color) !important;
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  z-index: 1030;
+}
+
+.tf-header .navbar-brand {
+  color: var(--tf-text-color);
+  letter-spacing: -0.01em;
+}
+
+.tf-header .navbar-brand:hover {
+  color: var(--bs-link-color);
+}
+
+.tf-header .nav-link {
+  color: var(--tf-muted-color);
+  font-weight: 500;
+  padding: 0.4rem 0.75rem;
+  border-radius: 0.375rem;
+  transition: color 0.15s ease, background-color 0.15s ease;
+}
+
+.tf-header .nav-link:hover,
+.tf-header .nav-link.active {
+  color: var(--tf-text-color);
+  background-color: var(--tf-surface-subtle);
+}
+
+/* Dark mode toggle button */
+.tf-theme-toggle {
+  width: 2.25rem;
+  height: 2.25rem;
+  padding: 0;
+  border-radius: 0.5rem;
+  border: 1px solid var(--tf-border-color);
+  background-color: var(--tf-card-bg-color);
+  color: var(--tf-text-color);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tf-theme-toggle:hover {
+  background-color: var(--tf-surface-subtle);
+  border-color: var(--bs-link-color);
+  color: var(--bs-link-color);
+}
+
+.tf-icon-sun {
+  display: none;
+}
+
+.tf-icon-moon {
+  display: inline-block;
+}
+
+[data-theme="dark"] .tf-icon-sun {
+  display: inline-block;
+}
+
+[data-theme="dark"] .tf-icon-moon {
+  display: none;
+}
+
+/* Footer */
+.tf-footer {
+  background-color: var(--tf-footer-bg-color);
+  border-color: var(--tf-border-color) !important;
+}
+
+.tf-footer-link {
+  color: var(--tf-muted-color);
+  transition: color 0.15s ease;
+}
+
+.tf-footer-link:hover {
+  color: var(--bs-link-color);
+}
+
+/* Hero / About section */
+.tf-hero {
+  background-color: var(--tf-page-bg-color);
+  border-bottom: 1px solid var(--tf-border-color);
+}
+
+.tf-avatar {
+  width: 220px;
+  height: 220px;
+  object-fit: cover;
+  border: 4px solid var(--tf-border-color);
+}
+
+.tf-hero-subtitle {
+  color: var(--bs-link-color);
+  font-weight: 600;
+}
+
+.tf-hero-summary {
+  color: var(--tf-text-color);
+  max-width: 65ch;
+}
+
+.tf-hero-social-row {
+  border-color: var(--tf-border-color) !important;
+}
+
+/* Social icons */
+.tf-social {
+  display: inline-block;
+  fill: var(--tf-icon-fill);
+  height: 1.45em;
+  width: 1.45em;
+  vertical-align: -0.15em;
+  transition: fill 0.15s ease, transform 0.15s ease;
+}
+
+.tf-social-link {
+  color: var(--tf-text-color);
+}
+
+.tf-social-link:hover {
+  color: var(--bs-link-color);
+  text-decoration: none;
+}
+
+.tf-social-link:hover .tf-social {
+  fill: var(--tf-icon-hover);
+  transform: translateY(-1px);
+}
+
+.tf-icon-inline {
+  width: 1.1em;
+  height: 1.1em;
+  vertical-align: -0.15em;
+}
+
+/* Buttons & Pills */
+.tf-btn-outline {
+  color: var(--tf-text-color);
+  background-color: transparent;
+  border: 1px solid var(--tf-border-color);
+  transition: background-color 0.15s ease, border-color 0.15s ease, color 0.15s ease;
+}
+
+.tf-btn-outline:hover {
+  color: var(--tf-pill-active-color);
+  background-color: var(--tf-pill-active-bg);
+  border-color: var(--tf-pill-active-bg);
+}
+
+.tf-btn-subtle {
+  color: var(--tf-muted-color);
+  background-color: var(--tf-surface-subtle);
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tf-btn-subtle:hover {
+  color: var(--tf-text-color);
+  border-color: var(--tf-border-color);
+}
+
+.tf-pill {
+  background-color: var(--tf-pill-bg);
+  color: var(--tf-pill-color);
+  font-size: 0.78rem;
+  padding: 0.35em 0.75em;
+  border: 1px solid transparent;
+  transition: background-color 0.15s ease, color 0.15s ease;
+}
+
+a.tf-pill:hover {
+  background-color: var(--tf-pill-hover-bg);
+  color: var(--tf-text-color);
+}
+
+/* Projects section & Cards */
+.tf-projects-section {
+  background-color: var(--tf-projects-bg-color);
+}
+
+.tf-section-page {
+  background-color: var(--tf-page-bg-color);
+}
+
+.tf-project-card {
+  background-color: var(--tf-card-bg-color);
+  color: var(--tf-text-color);
+  border: 1px solid var(--tf-border-color);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  box-shadow: var(--tf-card-shadow);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+
+.tf-project-card:hover {
+  transform: translateY(-2px);
+  box-shadow: var(--tf-card-shadow-hover);
+  border-color: var(--bs-link-color);
+}
+
+.tf-project-media {
+  background-color: var(--tf-surface-subtle);
+  overflow: hidden;
+}
+
+.tf-project-img {
+  width: 100%;
+  height: 100%;
+  min-height: 200px;
+  max-height: 270px;
+  object-fit: cover;
+  display: block;
+}
+
+.tf-project-img[src$=".svg"] {
+  object-fit: contain;
+  background-color: #0b1120;
+}
+
+.tf-card-title-link {
+  color: var(--tf-text-color);
+  text-decoration: none;
+}
+
+.tf-card-title-link:hover {
+  color: var(--bs-link-color);
+  text-decoration: underline;
+}
+
 .card-footer {
-  background-color: var(--bs-white);
+  background-color: transparent;
   border-top: none;
+}
+
+/* Tag filter bar */
+.tf-filter-bar {
+  background-color: var(--tf-card-bg-color);
+  border: 1px solid var(--tf-border-color);
+  border-radius: 0.75rem;
+  padding: 1rem 1.25rem;
+}
+
+.tf-filter-pill {
+  background-color: var(--tf-pill-bg);
+  color: var(--tf-pill-color);
+  border: 1px solid transparent;
+  border-radius: 999px;
+  padding: 0.3rem 0.8rem;
+  font-size: 0.82rem;
+  font-weight: 500;
+  transition: background-color 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+}
+
+.tf-filter-pill:hover {
+  background-color: var(--tf-pill-hover-bg);
+  color: var(--tf-text-color);
+}
+
+.tf-filter-pill.active,
+.tf-filter-pill[aria-pressed="true"] {
+  background-color: var(--tf-pill-active-bg);
+  color: var(--tf-pill-active-color);
+  border-color: var(--tf-pill-active-bg);
+}
+
+/* Project detail & Resume containers */
+.tf-project-detail-container,
+.tf-resume-container {
+  max-width: 960px;
+}
+
+.tf-back-link {
+  color: var(--tf-muted-color);
+}
+
+.tf-back-link:hover {
+  color: var(--bs-link-color);
+}
+
+.tf-project-article {
+  font-size: 1.03rem;
+}
+
+.tf-project-article h2,
+.tf-project-article h3 {
+  margin-top: 1.75rem;
+  margin-bottom: 0.75rem;
+  font-weight: 700;
+}
+
+.tf-project-article img {
+  max-width: 100%;
+  height: auto;
+}
+
+.tf-resume-section-title {
+  color: var(--bs-link-color);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+  font-size: 0.92rem;
+}
+
+.tf-resume-list li {
+  margin-bottom: 0.35rem;
+}
+
+.tf-resume-list li:last-child {
+  margin-bottom: 0;
+}
+
+/* Dark mode overrides for Rouge syntax highlighting */
+[data-theme="dark"] .highlight {
+  background-color: #161b22;
+  color: #e6edf3;
+  border: 1px solid var(--tf-border-color);
+  border-radius: 0.5rem;
+  padding: 1rem;
+  overflow-x: auto;
+}
+
+[data-theme="dark"] .highlight pre {
+  background-color: transparent;
+  color: inherit;
+  margin-bottom: 0;
+}
+
+[data-theme="dark"] .highlight .k,
+[data-theme="dark"] .highlight .kd,
+[data-theme="dark"] .highlight .kn,
+[data-theme="dark"] .highlight .o,
+[data-theme="dark"] .highlight .ow {
+  color: #ff7b72;
+}
+
+[data-theme="dark"] .highlight .s,
+[data-theme="dark"] .highlight .s1,
+[data-theme="dark"] .highlight .s2 {
+  color: #a5d6ff;
+}
+
+[data-theme="dark"] .highlight .c,
+[data-theme="dark"] .highlight .c1,
+[data-theme="dark"] .highlight .cm {
+  color: #8b949e;
+}
+
+[data-theme="dark"] .highlight .nf,
+[data-theme="dark"] .highlight .nc,
+[data-theme="dark"] .highlight .kt {
+  color: #d2a8ff;
+}
+
+[data-theme="dark"] .highlight .m,
+[data-theme="dark"] .highlight .mi,
+[data-theme="dark"] .highlight .mf {
+  color: #79c0ff;
+}
+
+/* Reduced motion */
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+
+  .tf-project-card,
+  .tf-social,
+  .tf-btn-outline,
+  .tf-filter-pill,
+  .tf-theme-toggle {
+    transition: none;
+  }
+
+  .tf-project-card:hover,
+  .tf-social-link:hover .tf-social {
+    transform: none;
+  }
+}
+
+/* Print styles (clean resume printing) */
+@media print {
+  .tf-header,
+  .tf-footer,
+  .tf-no-print {
+    display: none !important;
+  }
+
+  body,
+  .tf-section-page {
+    background-color: #ffffff !important;
+    color: #000000 !important;
+  }
+
+  .tf-resume-container {
+    max-width: 100% !important;
+  }
+
+  .tf-pill {
+    border: 1px solid #94a3b8 !important;
+    background-color: transparent !important;
+    color: #000000 !important;
+  }
+
+  a {
+    color: #000000 !important;
+    text-decoration: none !important;
+  }
 }

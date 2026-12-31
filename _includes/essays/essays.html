@@ -1,26 +1,30 @@
-<div style="background-color: var(--bs-white)" class="bg-gradient py-3" id="essays">
+{% assign heading_tag = include.heading_tag | default: "h2" %}
+{% assign essay_pages = site.pages | where: "type", "essay" | where_exp: "item", "item.draft != true" | sort: "date" | reverse %}
+
+<section class="tf-section-page py-5" id="essays">
   <div class="container">
-    <div class="row mb-3">
-      <div class="col-md-6">
-        <h1 class="display-4 text-start">Essays</h1>
+    <div class="row mb-4">
+      <div class="col">
+        <{{ heading_tag }} class="display-5 fw-bold mb-1">Essays</{{ heading_tag }}>
       </div>
     </div>
 
-    <div class="row g-3">
-      {% assign essay_pages = site.pages | where: "type", "essay" | sort: "date" | reverse %}
-      {% for page in essay_pages %}
-        {% unless page.draft %}
-          {% include essays/essay-card.html page=page %}
-        {% endunless %}
-        {% if forloop.index == include.limit %}
-          {% break %}
-        {% endif %}
-      {% endfor %}
-    </div>
+    {% if essay_pages.size > 0 %}
+      <div class="row g-3">
+        {% for essay in essay_pages %}
+          {% include essays/essay-card.html page=essay %}
+          {% if include.limit and forloop.index == include.limit %}
+            {% break %}
+          {% endif %}
+        {% endfor %}
+      </div>
 
-    {% if essay_pages.size > include.limit %}
-      <p class="text-center pt-4"><a href="{{ site.baseurl}}/essays/">See all {{ essay_pages.size }} essays</a></p>
+      {% if include.limit and essay_pages.size > include.limit %}
+        <p class="text-center pt-4"><a href="{{ site.baseurl }}/essays/">See all {{ essay_pages.size }} essays</a></p>
+      {% endif %}
+    {% else %}
+      <p class="tf-muted-text mb-3">No essays have been published yet.</p>
+      <a href="{{ '/projects/' | prepend: site.baseurl }}" class="btn btn-sm tf-btn-outline">Explore Projects</a>
     {% endif %}
-
   </div>
-</div>
+</section>

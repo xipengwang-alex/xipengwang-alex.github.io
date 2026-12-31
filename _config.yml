@@ -1,31 +1,32 @@
-# Edit next line to provide your own name.
 title: Xipeng Wang | Portfolio
-# Edit next line, replacing 'techfolios' with your github username
+description: "Portfolio of Xipeng Wang — Computer Science & Machine Intelligence researcher and full-stack software developer at Purdue University."
 url: "https://xipengwang-alex.github.io"
-# Edit next line so that baseurl is "" if your repo is <username>.github.io
 baseurl: ""
 
-# OPTIONAL CHANGES
-## Specify the theme using any of the css files in css/techfolio-theme
+# Theme configuration
 techfolio-theme: default.css
-## Specify the formatting for triple backquote code sections.
 rouge-theme: github.css
 
-# DON'T CHANGE THE FOLLOWING (unless you know what you're doing)
+# Build configuration
 markdown: kramdown
 kramdown:
   hard_wrap: false
   input: GFM
   syntax_highlighter: rouge
 strict_front_matter: true
-mathjax: true
+mathjax: false
+
 exclude:
   - Gemfile
   - Gemfile.lock
   - LICENSE
+  - LICENSE.md
   - README.md
+  - vendor
+  - .bundle
+  - .github
+  - node_modules
+
 include:
   - .nojekyll
   - _data
-plugins:
-  - jekyll-gist

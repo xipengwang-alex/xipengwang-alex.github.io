@@ -1,17 +1,25 @@
-<div class="col-md-6 col-lg-4" xmlns="http://www.w3.org/1999/html">
-  <div class="card h-100">
+<div class="col-md-6 col-lg-4">
+  <article class="card tf-project-card h-100">
     <div class="card-body">
-      <h5 class="card-title">{{ include.page.title }}</h5>
-      <p class="card-text"><small class="text-muted">{{ include.page.date | date_to_string }}</small></p>
+      <h3 class="card-title h5 fw-semibold">{{ include.page.title }}</h3>
+      <p class="card-text"><small class="tf-muted-text">{{ include.page.date | date_to_string }}</small></p>
       <p class="card-text">{{ include.page.content | markdownify | strip_html | truncatewords: 40 }}</p>
-      <p>
+      {% if include.page.labels and include.page.labels.size > 0 %}
+      <div class="d-flex flex-wrap gap-1">
         {% for label in include.page.labels %}
-        <span style="background-color: var(--tf-pill-bg)" class="badge rounded-pill">{{ label }}</span>
+          <span class="badge rounded-pill tf-pill fw-normal">{{ label }}</span>
         {% endfor %}
-      </p>
+      </div>
+      {% endif %}
     </div>
     <div class="card-footer">
-      <div class="text-center"><a href="{% if page.essayurl %}{{ page.essayurl }}{% else %}{{ site.baseurl}}{{ include.page.url }}{% endif %}" class="btn btn-outline-dark">Read More</a></div>
+      <div class="text-center">
+        {% if include.page.essayurl and include.page.essayurl != "" %}
+          <a href="{{ include.page.essayurl }}" class="btn btn-sm tf-btn-outline" target="_blank" rel="noopener noreferrer">Read More</a>
+        {% else %}
+          <a href="{{ site.baseurl }}{{ include.page.url }}" class="btn btn-sm tf-btn-outline">Read More</a>
+        {% endif %}
+      </div>
     </div>
-  </div>
+  </article>
 </div>

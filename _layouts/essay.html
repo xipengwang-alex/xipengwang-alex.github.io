@@ -2,9 +2,13 @@
 layout: home
 ---
 
-<div class="container py-4">
-  <h1 class="display-4">{{ page.title }}</h1>
-  <span class="date">{{ page.date | date_to_string }}</span>
-  <hr>
-  {{ content }}
-</div>
+<section class="tf-section-page py-4 py-md-5">
+  <div class="container tf-project-detail-container">
+    <h1 class="display-5 fw-bold mb-2">{{ page.title }}</h1>
+    <p class="date tf-muted-text mb-3">{{ page.date | date_to_string }}</p>
+    <hr>
+    <article class="tf-project-article">
+      {{ content }}
+    </article>
+  </div>
+</section>

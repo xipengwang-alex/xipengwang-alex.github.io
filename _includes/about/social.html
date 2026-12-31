@@ -1,6 +1,12 @@
-<a href="{{ include.url }}" target="_blank">
-  <svg class="tf-social">
+{%- assign is_mailto = false -%}
+{%- if include.url contains 'mailto:' -%}
+  {%- assign is_mailto = true -%}
+{%- endif -%}
+<a href="{{ include.url }}" class="tf-social-link d-inline-flex align-items-center gap-2"{% unless is_mailto %} target="_blank" rel="noopener noreferrer"{% endunless %}{% unless include.label and include.label != "" %} aria-label="{{ include.aria_label | default: include.name | capitalize | escape }}"{% endunless %}>
+  <svg class="tf-social" aria-hidden="true" focusable="false">
     <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#{{- include.name -}}"/>
   </svg>
-  <span>{{ include.label }}</span>
+  {%- if include.label and include.label != "" -%}
+    <span>{{ include.label }}</span>
+  {%- endif -%}
 </a>

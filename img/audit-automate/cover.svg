@@ -1,0 +1,138 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1280" height="720" viewBox="0 0 1280 720" role="img" aria-label="Audit Automate 3-stage pipeline illustration: Selenium Capture, Gemini Multimodal Audit, and Structured CSV Report">
+  <defs>
+    <linearGradient id="aa-bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#090d1a"/>
+      <stop offset="50%" stop-color="#111a33"/>
+      <stop offset="100%" stop-color="#172554"/>
+    </linearGradient>
+    <linearGradient id="aa-cyan" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#38bdf8"/>
+      <stop offset="100%" stop-color="#818cf8"/>
+    </linearGradient>
+    <linearGradient id="aa-emerald" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#34d399"/>
+      <stop offset="100%" stop-color="#10b981"/>
+    </linearGradient>
+  </defs>
+
+  <rect width="1280" height="720" fill="url(#aa-bg)"/>
+
+  <!-- Background dot pattern -->
+  <g fill="#334155" fill-opacity="0.4">
+    <circle cx="80" cy="80" r="2"/><circle cx="160" cy="80" r="2"/><circle cx="240" cy="80" r="2"/><circle cx="1040" cy="80" r="2"/><circle cx="1120" cy="80" r="2"/><circle cx="1200" cy="80" r="2"/>
+    <circle cx="80" cy="640" r="2"/><circle cx="160" cy="640" r="2"/><circle cx="240" cy="640" r="2"/><circle cx="1040" cy="640" r="2"/><circle cx="1120" cy="640" r="2"/><circle cx="1200" cy="640" r="2"/>
+  </g>
+
+  <g font-family="system-ui, -apple-system, Segoe UI, Roboto, Helvetica, Arial, sans-serif">
+    <!-- Header Badge & Title -->
+    <rect x="84" y="64" width="286" height="36" rx="18" fill="#38bdf8" fill-opacity="0.14" stroke="#38bdf8" stroke-opacity="0.6"/>
+    <text x="227" y="88" fill="#7dd3fc" font-size="15" font-weight="700" text-anchor="middle" letter-spacing="1.2">MULTIMODAL AI PIPELINE</text>
+
+    <text x="84" y="160" fill="#f8fafc" font-size="54" font-weight="800">Audit Automate</text>
+    <text x="84" y="202" fill="#94a3b8" font-size="22">Automated e-commerce product listing verification for Home Depot &amp; Lowe's</text>
+
+    <!-- Stage 1 Card -->
+    <g transform="translate(84, 256)">
+      <rect width="332" height="328" rx="18" fill="#0f172a" stroke="#38bdf8" stroke-width="2"/>
+      <rect x="24" y="24" width="44" height="44" rx="12" fill="#0c4a6e"/>
+      <text x="46" y="53" fill="#38bdf8" font-size="22" font-weight="800" text-anchor="middle">01</text>
+      <text x="84" y="44" fill="#38bdf8" font-size="14" font-weight="700" letter-spacing="1">CAPTURE STAGE</text>
+      <text x="84" y="68" fill="#f8fafc" font-size="22" font-weight="700">Selenium Scraper</text>
+
+      <!-- Retailer Pills -->
+      <rect x="24" y="96" width="134" height="32" rx="16" fill="#1e293b" stroke="#f97316" stroke-opacity="0.7"/>
+      <text x="91" y="117" fill="#fdba74" font-size="14" font-weight="600" text-anchor="middle">Home Depot</text>
+
+      <rect x="170" y="96" width="110" height="32" rx="16" fill="#1e293b" stroke="#38bdf8" stroke-opacity="0.7"/>
+      <text x="225" y="117" fill="#7dd3fc" font-size="14" font-weight="600" text-anchor="middle">Lowe's</text>
+
+      <!-- Feature lines -->
+      <rect x="24" y="150" width="284" height="44" rx="10" fill="#172033"/>
+      <text x="40" y="177" fill="#e2e8f0" font-size="15">Full-page stitched screenshots</text>
+
+      <rect x="24" y="206" width="284" height="44" rx="10" fill="#172033"/>
+      <text x="40" y="233" fill="#e2e8f0" font-size="15">Popup handling &amp; section expand</text>
+
+      <rect x="24" y="262" width="284" height="44" rx="10" fill="#172033"/>
+      <text x="40" y="289" fill="#e2e8f0" font-size="15">Visible text &amp; retry logic</text>
+    </g>
+
+    <!-- Arrow 1 -> 2 -->
+    <g stroke="#38bdf8" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="426" y1="420" x2="466" y2="420"/>
+      <polyline points="454,408 468,420 454,432"/>
+    </g>
+
+    <!-- Stage 2 Card -->
+    <g transform="translate(476, 256)">
+      <rect width="332" height="328" rx="18" fill="#0f172a" stroke="#818cf8" stroke-width="2"/>
+      <rect x="24" y="24" width="44" height="44" rx="12" fill="#312e81"/>
+      <text x="46" y="53" fill="#a5b4fc" font-size="22" font-weight="800" text-anchor="middle">02</text>
+      <text x="84" y="44" fill="#a5b4fc" font-size="14" font-weight="700" letter-spacing="1">AI EVALUATION</text>
+      <text x="84" y="68" fill="#f8fafc" font-size="22" font-weight="700">Gemini API Audit</text>
+
+      <!-- Multimodal inputs -->
+      <rect x="24" y="96" width="136" height="32" rx="16" fill="#1e293b" stroke="#818cf8" stroke-opacity="0.7"/>
+      <text x="92" y="117" fill="#c7d2fe" font-size="14" font-weight="600" text-anchor="middle">Images + Text</text>
+
+      <rect x="170" y="96" width="138" height="32" rx="16" fill="#1e293b" stroke="#818cf8" stroke-opacity="0.7"/>
+      <text x="239" y="117" fill="#c7d2fe" font-size="14" font-weight="600" text-anchor="middle">Retailer Prompts</text>
+
+      <rect x="24" y="150" width="284" height="44" rx="10" fill="#172033"/>
+      <text x="40" y="177" fill="#e2e8f0" font-size="15">Category, SKU &amp; Title checks</text>
+
+      <rect x="24" y="206" width="284" height="44" rx="10" fill="#172033"/>
+      <text x="40" y="233" fill="#e2e8f0" font-size="15">Image / Video &amp; A+ audit</text>
+
+      <rect x="24" y="262" width="284" height="44" rx="10" fill="#172033"/>
+      <text x="40" y="289" fill="#e2e8f0" font-size="15">Bullet points &amp; description QA</text>
+    </g>
+
+    <!-- Arrow 2 -> 3 -->
+    <g stroke="#34d399" stroke-width="3" fill="none" stroke-linecap="round" stroke-linejoin="round">
+      <line x1="818" y1="420" x2="858" y2="420"/>
+      <polyline points="846,408 860,420 846,432"/>
+    </g>
+
+    <!-- Stage 3 Card -->
+    <g transform="translate(868, 256)">
+      <rect width="328" height="328" rx="18" fill="#0f172a" stroke="#34d399" stroke-width="2"/>
+      <rect x="24" y="24" width="44" height="44" rx="12" fill="#064e3b"/>
+      <text x="46" y="53" fill="#34d399" font-size="22" font-weight="800" text-anchor="middle">03</text>
+      <text x="84" y="44" fill="#34d399" font-size="14" font-weight="700" letter-spacing="1">REPORTING</text>
+      <text x="84" y="68" fill="#f8fafc" font-size="22" font-weight="700">Structured CSV</text>
+
+      <!-- Mini CSV Table Preview -->
+      <rect x="24" y="96" width="280" height="154" rx="10" fill="#172033" stroke="#334155"/>
+      <rect x="24" y="96" width="280" height="32" rx="10" fill="#1e293b"/>
+      <text x="40" y="117" fill="#94a3b8" font-family="ui-monospace, monospace" font-size="12" font-weight="700">SKU    | MEDIA | A+   | STATUS</text>
+
+      <text x="40" y="152" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">HD-104 | 8 img | Rich | PASS</text>
+      <line x1="36" y1="166" x2="292" y2="166" stroke="#334155"/>
+      <text x="40" y="190" fill="#e2e8f0" font-family="ui-monospace, monospace" font-size="12">LW-209 | 6 img | Std  | PASS</text>
+      <line x1="36" y1="204" x2="292" y2="204" stroke="#334155"/>
+      <text x="40" y="228" fill="#fbbf24" font-family="ui-monospace, monospace" font-size="12">HD-318 | 4 img | None | FLAG</text>
+
+      <rect x="24" y="262" width="280" height="44" rx="10" fill="#064e3b" fill-opacity="0.45" stroke="#34d399" stroke-opacity="0.6"/>
+      <text x="164" y="289" fill="#a7f3d0" font-size="15" font-weight="600" text-anchor="middle">Consolidated CSV &amp; Run Summary</text>
+    </g>
+
+    <!-- Bottom Tech Strip -->
+    <g transform="translate(84, 622)" font-size="15" font-weight="600">
+      <rect x="0" y="0" width="94" height="36" rx="18" fill="#1e293b" stroke="#475569"/>
+      <text x="47" y="23" fill="#e2e8f0" text-anchor="middle">Python</text>
+
+      <rect x="108" y="0" width="110" height="36" rx="18" fill="#1e293b" stroke="#475569"/>
+      <text x="163" y="23" fill="#e2e8f0" text-anchor="middle">Selenium</text>
+
+      <rect x="232" y="0" width="176" height="36" rx="18" fill="#1e293b" stroke="#475569"/>
+      <text x="320" y="23" fill="#e2e8f0" text-anchor="middle">Google Gemini API</text>
+
+      <rect x="422" y="0" width="96" height="36" rx="18" fill="#1e293b" stroke="#475569"/>
+      <text x="470" y="23" fill="#e2e8f0" text-anchor="middle">Pillow</text>
+
+      <rect x="532" y="0" width="144" height="36" rx="18" fill="#1e293b" stroke="#475569"/>
+      <text x="604" y="23" fill="#e2e8f0" text-anchor="middle">CLI Pipeline</text>
+    </g>
+  </g>
+</svg>

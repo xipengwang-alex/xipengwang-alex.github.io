@@ -1,41 +1,69 @@
-name: Jekyll Deploy
+name: Build, Test & Deploy Jekyll Site
 
 on:
   push:
     branches:
       - main
+  pull_request:
+    branches:
+      - main
+  workflow_dispatch:
+
+concurrency:
+  group: pages-${{ github.ref }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  build_and_deploy:
+  build_and_test:
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
     steps:
-      - name: GitHub Checkout
-        uses: actions/checkout@v3
-      
-      - name: Set up Ruby
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Ruby & install dependencies
         uses: ruby/setup-ruby@v1
         with:
-          ruby-version: '3.0' # install ruby version
-      
-      - name: Install specific version of Bundler
-        run: gem install bundler -v 2.4.22 # check bundler version
-      
-      - name: Bundler Cache
-        uses: actions/cache@v3
-        with:
-          path: vendor/bundle
-          key: ${{ runner.os }}-gems-${{ hashFiles('**/Gemfile.lock') }}
-          restore-keys: |
-            ${{ runner.os }}-gems-
-      
-      - name: validate-bio-json-file
-        uses: limitusus/json-syntax-check@v2
-        with:
-          pattern: "\\bio.json$"
-      
-      - name: Build & Deploy to GitHub Pages
-        uses: joshlarsen/jekyll4-deploy-gh-pages@master
+          ruby-version: '3.2'
+          bundler-cache: true
+
+      - name: Validate _data/bio.json syntax
+        run: ruby -rjson -e 'JSON.parse(File.read("_data/bio.json")); puts "_data/bio.json is valid JSON"'
+
+      - name: Build Jekyll site
         env:
-          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
-          GITHUB_REPOSITORY: ${{ secrets.GITHUB_REPOSITORY }}
-          GITHUB_ACTOR: ${{ secrets.GITHUB_ACTOR }}
+          JEKYLL_ENV: production
+        run: bundle exec jekyll build --trace
+
+      - name: Run HTMLProofer checks
+        run: bundle exec htmlproofer ./_site --disable-external
+
+      - name: Upload built site artifact
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v4
+        with:
+          name: jekyll-site
+          path: ./_site
+          include-hidden-files: true
+
+  deploy:
+    needs: build_and_test
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download built site artifact
+        uses: actions/download-artifact@v4
+        with:
+          name: jekyll-site
+          path: ./_site
+
+      - name: Deploy to gh-pages branch
+        uses: peaceiris/actions-gh-pages@v4
+        with:
+          github_token: ${{ secrets.GITHUB_TOKEN }}
+          publish_branch: gh-pages
+          publish_dir: ./_site
+          enable_jekyll: false
