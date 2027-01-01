@@ -2,7 +2,64 @@
 layout: home
 ---
 
-<div class="container py-4">
-  <h1 class="display-4">{{ page.title }}</h1>
- {{ content }}
-</div>
+<section class="tf-section-page py-4 py-md-5">
+  <div class="container tf-project-detail-container">
+    <div class="mb-3">
+      <a href="{{ '/projects/' | prepend: site.baseurl }}" class="tf-back-link d-inline-flex align-items-center gap-2 small fw-semibold">
+        <svg width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+          <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#arrow-left"/>
+        </svg>
+        <span>Back to Projects</span>
+      </a>
+    </div>
+
+    <header class="mb-4 pb-3 border-bottom">
+      <h1 class="display-5 fw-bold mb-2">{{ page.title }}</h1>
+
+      <div class="d-flex flex-wrap align-items-center gap-3 mb-3">
+        {% if page.date %}
+          <span class="small tf-muted-text fw-medium">{{ page.date }}</span>
+        {% endif %}
+
+        {% if page.live_url and page.live_url != "" %}
+          <a href="{{ page.live_url }}" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-1" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false">
+              <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#box-arrow-up-right"/>
+            </svg>
+            <span>Live Site</span>
+          </a>
+        {% endif %}
+
+        {% if page.repo_url and page.repo_url != "" %}
+          <a href="{{ page.repo_url }}" class="btn btn-sm tf-btn-outline d-inline-flex align-items-center gap-1" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false">
+              <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#github"/>
+            </svg>
+            <span>GitHub Repo</span>
+          </a>
+        {% endif %}
+
+        {% if page.projecturl and page.projecturl != "" %}
+          <a href="{{ page.projecturl }}" class="btn btn-sm tf-btn-outline d-inline-flex align-items-center gap-1" target="_blank" rel="noopener noreferrer">
+            <svg width="14" height="14" fill="currentColor" aria-hidden="true" focusable="false">
+              <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#box-arrow-up-right"/>
+            </svg>
+            <span>Project Site</span>
+          </a>
+        {% endif %}
+      </div>
+
+      {% if page.labels and page.labels.size > 0 %}
+        <div class="d-flex flex-wrap gap-2">
+          {% for label in page.labels %}
+            <a href="{{ '/projects/' | prepend: site.baseurl }}?tag={{ label | downcase | url_encode }}" class="badge rounded-pill tf-pill text-decoration-none">{{ label }}</a>
+          {% endfor %}
+        </div>
+      {% endif %}
+    </header>
+
+    <article class="tf-project-article">
+      {{ content }}
+    </article>
+  </div>
+</section>

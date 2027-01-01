@@ -1,13 +1,26 @@
-<header class="navbar navbar-expand navbar-light bg-light bg-gradient border-bottom">
-  <div class="container-fluid">
-    <a class="navbar-brand" href="{{ '/' | prepend: site.baseurl }}">{{ site.data.bio.basics.name }}</a>
-    <div class="ms-auto">
-      <ul class="navbar-nav mb-2 mb-lg-0">
-        <a class="nav-link" href="{{ '/#projects' | prepend: site.baseurl }}">Projects</a>
-        <!-- <a class="nav-link" href="{{ '/#essays' | prepend: site.baseurl }}">Essays</a> -->
-        <a class="nav-link" href="{{ '/Xipeng_Wang_Resume.pdf#zoom=150' | prepend: site.baseurl }}">Resume</a>
-        
+<header class="tf-header sticky-top border-bottom">
+  <a class="visually-hidden-focusable tf-skip-link" href="#main-content">Skip to main content</a>
+  <nav class="navbar navbar-expand" aria-label="Main navigation">
+    <div class="container">
+      <a class="navbar-brand fw-semibold" href="{{ '/' | prepend: site.baseurl }}">{{ site.data.bio.basics.name }}</a>
+      <ul class="navbar-nav ms-auto align-items-center gap-1 gap-sm-2">
+        <li class="nav-item">
+          <a class="nav-link{% if page.url contains '/projects' %} active{% endif %}"{% if page.url == '/projects/' %} aria-current="page"{% endif %} href="{{ '/projects/' | prepend: site.baseurl }}">Projects</a>
+        </li>
+        <li class="nav-item">
+          <a class="nav-link{% if page.url == '/resume.html' %} active{% endif %}"{% if page.url == '/resume.html' %} aria-current="page"{% endif %} href="{{ '/resume.html' | prepend: site.baseurl }}">Resume</a>
+        </li>
+        <li class="nav-item d-flex align-items-center ms-1">
+          <button type="button" id="theme-toggle" class="btn btn-sm tf-theme-toggle d-inline-flex align-items-center justify-content-center" aria-label="Switch to dark mode" aria-pressed="false" title="Toggle color theme">
+            <svg class="tf-icon-sun" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
+              <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#sun-fill"/>
+            </svg>
+            <svg class="tf-icon-moon" width="18" height="18" fill="currentColor" aria-hidden="true" focusable="false">
+              <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#moon-stars-fill"/>
+            </svg>
+          </button>
+        </li>
       </ul>
     </div>
-  </div>
+  </nav>
 </header>

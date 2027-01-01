@@ -1,23 +1,70 @@
-<div class="card mb-3">
-  <div class="row g-0">
-    <div class="col-sm-6 col-md-4">
-      <img src="{{ site.baseurl }}/{{ include.page.image }}" height="225px" class="rounded-start">
+{% assign card_heading_tag = include.heading_tag | default: "h3" %}
+{% assign card_href = site.baseurl | append: include.page.url %}
+{% assign is_external = false %}
+{% if include.page.projecturl and include.page.projecturl != "" %}
+  {% assign card_href = include.page.projecturl %}
+  {% assign is_external = true %}
+{% endif %}
+
+<article class="card tf-project-card mb-0" data-project-card data-labels="{{ include.page.labels | join: '|' | downcase | escape }}" data-sort-date="{{ include.page.sort_date | escape }}">
+  <div class="row g-0 h-100">
+    <div class="col-sm-5 col-md-4 tf-project-media">
+      <a href="{{ card_href }}" class="d-block h-100"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %} tabindex="-1" aria-hidden="true">
+        <img
+          src="{{ site.baseurl }}/{{ include.page.image }}"
+          alt="{{ include.page.title | escape }} preview"
+          loading="lazy"
+          class="tf-project-img"
+        >
+      </a>
     </div>
-    <div class="col-sm-6 col-md-8">
-      <div class="card-body">
-        <h5 class="card-title">{{ include.page.title }} <small class="text-muted float-end">{{ include.page.date }}</small></h5>
-        <p class="card-text">{{ include.page.summary }}</p>
-        <p>
+    <div class="col-sm-7 col-md-8 d-flex flex-column">
+      <div class="card-body d-flex flex-column flex-grow-1 p-3 p-md-4">
+        <div class="d-flex flex-wrap justify-content-between align-items-baseline gap-2 mb-2">
+          <{{ card_heading_tag }} class="card-title h5 mb-0 fw-semibold">
+            <a class="tf-card-title-link" href="{{ card_href }}"{% if is_external %} target="_blank" rel="noopener noreferrer"{% endif %}>{{ include.page.title }}</a>
+          </{{ card_heading_tag }}>
+          {% if include.page.date %}
+            <span class="tf-card-date small tf-muted-text text-nowrap">{{ include.page.date }}</span>
+          {% endif %}
+        </div>
+
+        <p class="card-text mb-3">{{ include.page.summary }}</p>
+
+        {% if include.page.labels and include.page.labels.size > 0 %}
+        <div class="d-flex flex-wrap gap-1 mb-3">
           {% for label in include.page.labels %}
-          <span style="background-color: var(--tf-pill-bg)" class="badge rounded-pill">{{ label }}</span>
+            <span class="badge rounded-pill tf-pill fw-normal">{{ label }}</span>
           {% endfor %}
-        </p>
-        {% if page.projecturl %}
-        <a href="{{ page.projecturl }}" class="btn btn-outline-dark">Project Site</a>
-        {% else %}
-        <a href="{{ site.baseurl}}{{ include.page.url }}" class="btn btn-outline-dark">Read More</a>
+        </div>
         {% endif %}
+
+        <div class="mt-auto d-flex flex-wrap gap-2">
+          {% if include.page.projecturl and include.page.projecturl != "" %}
+            <a href="{{ include.page.projecturl }}" class="btn btn-sm tf-btn-outline" target="_blank" rel="noopener noreferrer">Project Site</a>
+          {% else %}
+            <a href="{{ site.baseurl }}{{ include.page.url }}" class="btn btn-sm tf-btn-outline">Read More</a>
+          {% endif %}
+
+          {% if include.page.live_url and include.page.live_url != "" %}
+            <a href="{{ include.page.live_url }}" class="btn btn-sm tf-btn-subtle d-inline-flex align-items-center gap-1" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false">
+                <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#box-arrow-up-right"/>
+              </svg>
+              <span>Live Demo</span>
+            </a>
+          {% endif %}
+
+          {% if include.page.repo_url and include.page.repo_url != "" %}
+            <a href="{{ include.page.repo_url }}" class="btn btn-sm tf-btn-subtle d-inline-flex align-items-center gap-1" target="_blank" rel="noopener noreferrer">
+              <svg width="13" height="13" fill="currentColor" aria-hidden="true" focusable="false">
+                <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#github"/>
+              </svg>
+              <span>GitHub</span>
+            </a>
+          {% endif %}
+        </div>
       </div>
     </div>
   </div>
-</div>
+</article>

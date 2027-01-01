@@ -1,152 +1,156 @@
 ---
 title: Resume
+description: "Resume of Xipeng Wang — Education, work experience, software development and computer vision research projects at Purdue University."
 layout: home
 ---
 
-<div style="background-color: var(--tf-page-bg-color)" class="bg-gradient py-3">
-  <div class="container">
+<section class="tf-section-page py-4 py-md-5">
+  <div class="container tf-resume-container">
 
-    <div class="row">
-      <div class="col">
-        <h1 class="display-4 text-center">{{ site.data.bio.basics.name }}</h1>
+    <div class="text-center mb-4">
+      <h1 class="display-5 fw-bold mb-1">{{ site.data.bio.basics.name }}</h1>
+      {% if site.data.bio.basics.label and site.data.bio.basics.label != "" %}
+        <p class="lead tf-muted-text mb-3">{{ site.data.bio.basics.label }}</p>
+      {% endif %}
+
+      <div class="d-flex flex-wrap justify-content-center gap-2 tf-no-print">
+        <a href="{{ '/Xipeng_Wang_Resume.pdf' | prepend: site.baseurl }}" class="btn btn-primary btn-sm d-inline-flex align-items-center gap-2" download>
+          <svg width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+            <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#download"/>
+          </svg>
+          Download PDF Resume
+        </a>
+        <a href="{{ '/Xipeng_Wang_Resume.pdf' | prepend: site.baseurl }}" class="btn btn-sm tf-btn-outline d-inline-flex align-items-center gap-2" target="_blank" rel="noopener noreferrer">
+          <svg width="16" height="16" fill="currentColor" aria-hidden="true" focusable="false">
+            <use xlink:href="{{ '/img/bootstrap-icons.svg' | prepend: site.baseurl }}#file-earmark-pdf"/>
+          </svg>
+          Open PDF
+        </a>
       </div>
     </div>
 
-    <div class="row">
-      <div class="col">
-        {% capture url %}{{ site.data.bio.basics.website }}{% endcapture %}
-        {% capture label %}{{ site.data.bio.basics.website | remove: "http://" | remove: "https://" }}{% endcapture %}
-        <p class="mb-1">{% include about/social.html url=url name='house' label=label %} </p>
+    <div class="tf-resume-contact border-top border-bottom py-3 mb-4">
+      <div class="row gy-2 align-items-start">
+        <div class="col-md-7">
+          <div class="d-flex flex-wrap gap-3">
+            {% if site.data.bio.basics.website and site.data.bio.basics.website != "" %}
+              {% capture url %}{{ site.data.bio.basics.website }}{% endcapture %}
+              {% capture label %}{{ site.data.bio.basics.website | remove: "http://" | remove: "https://" }}{% endcapture %}
+              <span>{% include about/social.html url=url name='house' label=label aria_label='Website' %}</span>
+            {% endif %}
 
-        {% capture url %}mailto:{{ site.data.bio.basics.email }}{% endcapture %}
-        {% capture label %}{{ site.data.bio.basics.email }}{% endcapture %}
-        <p class="mb-1">{% include about/social.html url=url name='envelope' label=label %}</p>
+            {% if site.data.bio.basics.email and site.data.bio.basics.email != "" %}
+              {% capture url %}mailto:{{ site.data.bio.basics.email }}{% endcapture %}
+              {% capture label %}{{ site.data.bio.basics.email }}{% endcapture %}
+              <span>{% include about/social.html url=url name='envelope' label=label aria_label='Email' %}</span>
+            {% endif %}
 
-        {% for profile in site.data.bio.basics.profiles %}
-          {% capture url %}{{ profile.url }}{% endcapture %}
-          {% capture name %}{{ profile.network | downcase }}{% endcapture %}
-          {% capture label %}{{ profile.username }}{% endcapture %}
-          <p class="mb-1">{% include about/social.html url=url name=name label=label %}</p>
-        {% endfor %}
-      </div>
-      <div class="col">
-        <p class="mb-1 text-end">{{ site.data.bio.basics.location.address }}</p>
-        <p class="mb-1 text-end">{{ site.data.bio.basics.location.city }}, {{ site.data.bio.basics.location.region }} {{ site.data.bio.basics.location.postalCode }} {{ site.data.bio.basics.location.countryCode }}</p>
-        <p class="mb-1 text-end">{{ site.data.bio.basics.phone }}</p>
+            {% for profile in site.data.bio.basics.profiles %}
+              {% if profile.url and profile.url != "" %}
+                {% capture url %}{{ profile.url }}{% endcapture %}
+                {% capture name %}{{ profile.network | downcase }}{% endcapture %}
+                {% capture label %}{{ profile.username }}{% endcapture %}
+                <span>{% include about/social.html url=url name=name label=label aria_label=profile.network %}</span>
+              {% endif %}
+            {% endfor %}
+          </div>
+        </div>
+        <div class="col-md-5 text-md-end">
+          {% if site.data.bio.basics.location.address and site.data.bio.basics.location.address != "" %}
+            <p class="mb-1">{{ site.data.bio.basics.location.address }}</p>
+          {% endif %}
+          {% if site.data.bio.basics.location.city and site.data.bio.basics.location.city != "" %}
+            <p class="mb-1 tf-muted-text small">{{ site.data.bio.basics.location.city }}{% if site.data.bio.basics.location.region and site.data.bio.basics.location.region != "" %}, {{ site.data.bio.basics.location.region }}{% endif %}{% if site.data.bio.basics.location.postalCode and site.data.bio.basics.location.postalCode != "" %} {{ site.data.bio.basics.location.postalCode }}{% endif %}{% if site.data.bio.basics.location.countryCode and site.data.bio.basics.location.countryCode != "" %} {{ site.data.bio.basics.location.countryCode }}{% endif %}</p>
+          {% endif %}
+          {% if site.data.bio.basics.phone and site.data.bio.basics.phone != "" %}
+            <p class="mb-0 tf-muted-text small">{{ site.data.bio.basics.phone }}</p>
+          {% endif %}
+        </div>
       </div>
     </div>
 
-    <div class="row pt-4 align-items-center">
-      <div class="col-lg-3">
-        <h1 class="display-6 text-start m-0">Interests</h1>
-      </div>
-      <div class="col-lg-9">
-        <p class="m-0">
-          {% for entry in site.data.bio.interests %}
-          {{ entry.name }}
-          <!-- Unfortunately the following must all be on a single line so that there are no spaces before the commas. -->
-          {% if entry.keywords and entry.keywords.size > 0 %}({% for keyword in entry.keywords %}{{ keyword }}{% if forloop.last != true %},{% endif %}{% endfor %}){% endif %}{% if forloop.last != true %}, {% endif %}
-          {% endfor %}
-        </p>
-      </div>
-    </div>
-
-    {% if site.data.bio.skills %}
-    <div class="row pt-4 align-items-center">
-      <div class="col-lg-3">
-        <h1 class="display-6 text-start m-0">Skills</h1>
-      </div>
-      <div class="col-lg-9">
-        {% for entry in site.data.bio.skills %}
-          <p class="m-0">
-            <b>{{ entry.name }}:</b>
-              {% for keyword in entry.keywords %}
-                {{ keyword }}{% if forloop.last != true %}, {% endif %}
-              {% endfor %}
-          </p>
-        {% endfor %}
-      </div>
-    </div>
-    {% endif %}
-
-    {% if site.data.bio.education %}
-    <div class="row pt-4 align-items-start">
-      <div class="col-lg-3">
-        <h1 class="display-6 text-start m-0">Education</h1>
+    {% if site.data.bio.education and site.data.bio.education.size > 0 %}
+    <div class="row py-3 border-bottom align-items-start">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">Education</h2>
       </div>
       <div class="col-lg-9">
         {% for entry in site.data.bio.education %}
-          <div class="row mb-3">
-            <div class="col-9">
-              <p class="m-0"><b>{{ entry.institution }}</b></p>
-              <p class="m-0">{{ entry.studyType }}, {{ entry.area }}</p>
-              {% if entry.courses %}
-                <ul>
+          <div class="row{% unless forloop.last %} mb-3{% endunless %}">
+            <div class="col-sm-8 col-md-9">
+              <h3 class="h6 fw-semibold mb-1">{{ entry.institution }}</h3>
+              <p class="mb-1">{{ entry.studyType }}{% if entry.area and entry.area != "" %} — {{ entry.area }}{% endif %}</p>
+              {% if entry.gpa and entry.gpa != "" %}
+                <p class="mb-2 small tf-muted-text"><strong>GPA:</strong> {{ entry.gpa }}</p>
+              {% endif %}
+              {% if entry.courses and entry.courses.size > 0 %}
+                <p class="mb-1 small fw-semibold tf-muted-text">Relevant Coursework</p>
+                <div class="d-flex flex-wrap gap-1 mb-1">
                   {% for course in entry.courses %}
-                    <li>{{ course }}</li>
+                    <span class="badge rounded-pill tf-pill fw-normal">{{ course }}</span>
                   {% endfor %}
-                </ul>
+                </div>
               {% endif %}
             </div>
-          <div class="col-3">
-            <p class="m-0 text-end">
-              {% if entry.startDate %}
-                {{ entry.startDate | slice: 0,4 }}
-              {% endif %}
-              {% if entry.startDate and entry.startDate != '' and entry.endDate and entry.endDate != '' %}
-              -
-              {% endif %}
-              {% if entry.endDate %}
-                {% if entry.endDate != "Present" %}
-                  {{ entry.endDate | slice: 0,4 }}
-                {% else %}
-                  {{ entry.endDate }}
-                {% endif %}
-              {% endif %}
-            </p>
+            <div class="col-sm-4 col-md-3 text-sm-end mt-1 mt-sm-0">
+              <span class="small tf-muted-text text-nowrap">
+                {% if entry.startDate and entry.startDate != "" %}{% include resume/format-date.html date=entry.startDate %}{% endif %}{% if entry.startDate and entry.startDate != "" and entry.endDate and entry.endDate != "" %} – {% endif %}{% if entry.endDate and entry.endDate != "" %}{% include resume/format-date.html date=entry.endDate %}{% endif %}
+              </span>
+            </div>
           </div>
-        </div>
         {% endfor %}
       </div>
     </div>
     {% endif %}
 
-    {% if site.data.bio.work %}
-    <div class="row pt-4 align-items-start">
-      <div class="col-lg-3">
-        <h1 class="display-6 text-start m-0">Work</h1>
+    {% if site.data.bio.skills and site.data.bio.skills.size > 0 %}
+    <div class="row py-3 border-bottom align-items-start">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">Skills</h2>
+      </div>
+      <div class="col-lg-9">
+        {% for entry in site.data.bio.skills %}
+          <div class="{% unless forloop.last %}mb-2{% endunless %}">
+            <span class="fw-semibold">{{ entry.name }}:</span>
+            <span>
+              {% for keyword in entry.keywords %}{{ keyword }}{% unless forloop.last %}, {% endunless %}{% endfor %}
+            </span>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if site.data.bio.work and site.data.bio.work.size > 0 %}
+    <div class="row py-3 border-bottom align-items-start">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">Work Experience</h2>
       </div>
       <div class="col-lg-9">
         {% for entry in site.data.bio.work %}
-          <div class="row mb-3">
-            <div class="col-9">
-              <p class="mb-0"><b>{{ entry.position }}, {{ entry.company }}</b></p>
-              <p class="mb-0"><a href="{{ entry.website }}">{{ entry.website | remove: "http://" | remove: "https://" }}</a></p>
-              <p class="mb-0">{{ entry.summary }}</p>
-              {% if entry.highlights %}
-                <ul>
+          <div class="row {% unless forloop.last %}mb-4{% endunless %}">
+            <div class="col-sm-8 col-md-9">
+              <h3 class="h6 fw-semibold mb-1">{{ entry.position }}{% if entry.company and entry.company != "" %}, {{ entry.company }}{% endif %}</h3>
+              {% if entry.website and entry.website != "" %}
+                <p class="mb-1 small">
+                  <a href="{{ entry.website }}" target="_blank" rel="noopener noreferrer">{{ entry.website | remove: "http://" | remove: "https://" }}</a>
+                </p>
+              {% endif %}
+              {% if entry.summary and entry.summary != "" %}
+                <p class="mb-1">{{ entry.summary }}</p>
+              {% endif %}
+              {% if entry.highlights and entry.highlights.size > 0 %}
+                <ul class="mb-0 ps-3 tf-resume-list">
                   {% for highlight in entry.highlights %}
                     <li>{{ highlight }}</li>
                   {% endfor %}
                 </ul>
               {% endif %}
             </div>
-            <div class="col-3">
-              <p class="m-0 text-end">
-                {% if entry.startDate %}
-                  {{ entry.startDate | slice: 0,4 }}
-                {% endif %}
-                {% if entry.startDate and entry.startDate != '' and entry.endDate and entry.endDate != '' %}
-                -
-                {% endif %}
-                {% if entry.endDate %}
-                {% if entry.endDate != "Present" %}
-                  {{ entry.endDate | slice: 0,4 }}
-                {% else %}
-                  {{ entry.endDate }}
-                {% endif %}
-              {% endif %}
-              </p>
+            <div class="col-sm-4 col-md-3 text-sm-end mt-1 mt-sm-0">
+              <span class="small tf-muted-text text-nowrap">
+                {% if entry.startDate and entry.startDate != "" %}{% include resume/format-date.html date=entry.startDate %}{% endif %}{% if entry.startDate and entry.startDate != "" and entry.endDate and entry.endDate != "" %} – {% endif %}{% if entry.endDate and entry.endDate != "" %}{% include resume/format-date.html date=entry.endDate %}{% endif %}
+              </span>
             </div>
           </div>
         {% endfor %}
@@ -154,92 +158,136 @@ layout: home
     </div>
     {% endif %}
 
-    {% if site.data.bio.volunteer %}
-      <div class="row pt-4 align-items-start">
-        <div class="col-lg-3">
-          <h1 class="display-6 text-start m-0">Activities</h1>
-        </div>
-        <div class="col-lg-9">
-          {% for entry in site.data.bio.volunteer %}
-          <div class="row mb-3">
-            <div class="col-9">
-              <p class="mb-0"><b>{{ entry.position }}{% if entry.organization %}, {{ entry.organization }}{% endif %}</b></p>
-              <p class="mb-0"><a href="{{ entry.website }}">{{ entry.website | remove: "http://" | remove: "https://" }}</a></p>
-              <p class="mb-0">{{ entry.summary }}</p>
-              {% if entry.highlights %}
-                <ul>
-                {% for highlight in entry.highlights %}
-                  <li>{{ highlight }}</li>
-                {% endfor %}
-              </ul>
+    {% if site.data.bio.projects and site.data.bio.projects.size > 0 %}
+    <div class="row py-3 border-bottom align-items-start">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">Research &amp; Projects</h2>
+      </div>
+      <div class="col-lg-9">
+        {% for entry in site.data.bio.projects %}
+          <div class="row {% unless forloop.last %}mb-4{% endunless %}">
+            <div class="col-sm-8 col-md-9">
+              <h3 class="h6 fw-semibold mb-1">{{ entry.position }}{% if entry.organization and entry.organization != "" %}, {{ entry.organization }}{% endif %}</h3>
+              {% if entry.website and entry.website != "" %}
+                <p class="mb-1 small">
+                  <a href="{{ entry.website }}" target="_blank" rel="noopener noreferrer">{{ entry.website | remove: "http://" | remove: "https://" }}</a>
+                </p>
+              {% endif %}
+              {% if entry.summary and entry.summary != "" %}
+                <p class="mb-1">{{ entry.summary }}</p>
+              {% endif %}
+              {% if entry.highlights and entry.highlights.size > 0 %}
+                <ul class="mb-0 ps-3 tf-resume-list">
+                  {% for highlight in entry.highlights %}
+                    <li>{{ highlight }}</li>
+                  {% endfor %}
+                </ul>
               {% endif %}
             </div>
-            <div class="col-3">
-              <p class="m-0 text-end">
-                {% if entry.startDate %}
-                  {{ entry.startDate | slice: 0,4 }}
-                {% endif %}
-                {% if entry.startDate and entry.startDate != '' and entry.endDate and entry.endDate != '' %}
-                -
-                {% endif %}
-                {% if entry.endDate %}
-                  {% if entry.endDate != "Present" %}
-                    {{ entry.endDate | slice: 0,4 }}
-                  {% else %}
-                    {{ entry.endDate }}
-                  {% endif %}
-                {% endif %}
-              </p>
+            <div class="col-sm-4 col-md-3 text-sm-end mt-1 mt-sm-0">
+              <span class="small tf-muted-text text-nowrap">
+                {% if entry.startDate and entry.startDate != "" %}{% include resume/format-date.html date=entry.startDate %}{% endif %}{% if entry.startDate and entry.startDate != "" and entry.endDate and entry.endDate != "" %} – {% endif %}{% if entry.endDate and entry.endDate != "" %}{% include resume/format-date.html date=entry.endDate %}{% endif %}
+              </span>
             </div>
           </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if site.data.bio.volunteer and site.data.bio.volunteer.size > 0 %}
+    <div class="row py-3 border-bottom align-items-start">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">Activities</h2>
+      </div>
+      <div class="col-lg-9">
+        {% for entry in site.data.bio.volunteer %}
+          <div class="row {% unless forloop.last %}mb-4{% endunless %}">
+            <div class="col-sm-8 col-md-9">
+              <h3 class="h6 fw-semibold mb-1">{{ entry.position }}{% if entry.organization and entry.organization != "" %}, {{ entry.organization }}{% endif %}</h3>
+              {% if entry.website and entry.website != "" %}
+                <p class="mb-1 small">
+                  <a href="{{ entry.website }}" target="_blank" rel="noopener noreferrer">{{ entry.website | remove: "http://" | remove: "https://" }}</a>
+                </p>
+              {% endif %}
+              {% if entry.summary and entry.summary != "" %}
+                <p class="mb-1">{{ entry.summary }}</p>
+              {% endif %}
+              {% if entry.highlights and entry.highlights.size > 0 %}
+                <ul class="mb-0 ps-3 tf-resume-list">
+                  {% for highlight in entry.highlights %}
+                    <li>{{ highlight }}</li>
+                  {% endfor %}
+                </ul>
+              {% endif %}
+            </div>
+            <div class="col-sm-4 col-md-3 text-sm-end mt-1 mt-sm-0">
+              <span class="small tf-muted-text text-nowrap">
+                {% if entry.startDate and entry.startDate != "" %}{% include resume/format-date.html date=entry.startDate %}{% endif %}{% if entry.startDate and entry.startDate != "" and entry.endDate and entry.endDate != "" %} – {% endif %}{% if entry.endDate and entry.endDate != "" %}{% include resume/format-date.html date=entry.endDate %}{% endif %}
+              </span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if site.data.bio.awards and site.data.bio.awards.size > 0 %}
+    <div class="row py-3 border-bottom align-items-start">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">Honors &amp; Awards</h2>
+      </div>
+      <div class="col-lg-9">
+        {% for entry in site.data.bio.awards %}
+          <div class="row {% unless forloop.last %}mb-2{% endunless %}">
+            <div class="col-sm-8 col-md-9">
+              <p class="mb-0">
+                <strong>{{ entry.title }}</strong>{% if entry.awarder and entry.awarder != "" %}, {{ entry.awarder }}{% endif %}
+              </p>
+              {% if entry.summary and entry.summary != "" %}
+                <p class="mb-0 small tf-muted-text">{{ entry.summary }}</p>
+              {% endif %}
+            </div>
+            <div class="col-sm-4 col-md-3 text-sm-end mt-1 mt-sm-0">
+              <span class="small tf-muted-text text-nowrap">{{ entry.date }}</span>
+            </div>
+          </div>
+        {% endfor %}
+      </div>
+    </div>
+    {% endif %}
+
+    {% if site.data.bio.interests and site.data.bio.interests.size > 0 %}
+    <div class="row py-3 border-bottom align-items-center">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">Interests</h2>
+      </div>
+      <div class="col-lg-9">
+        <div class="d-flex flex-wrap gap-2">
+          {% for entry in site.data.bio.interests %}
+            <span class="badge rounded-pill tf-pill fw-normal">
+              {{ entry.name }}{% if entry.keywords and entry.keywords.size > 0 %} ({{ entry.keywords | join: ", " }}){% endif %}
+            </span>
           {% endfor %}
         </div>
       </div>
-    {% endif %}
-
-    {% if site.data.bio.awards %}
-    <div class="row pt-4 align-items-start">
-      <div class="col-lg-3">
-        <h1 class="display-6 text-start m-0">Awards</h1>
-      </div>
-
-      <div class="col-lg-9">
-      {% for entry in site.data.bio.awards %}
-        <div class="row mb-3">
-          <div class="col-9">
-            <p class="mb-0">
-              <b>{{ entry.title }}</b>, {{ entry.awarder }}
-            </p>
-            <p class="mb-0">{{ entry.summary }}</p>
-          </div>
-          <div class="col-3">
-            <p class="m-0 text-end">
-              {{ entry.date}}
-            </p>
-          </div>
-        </div>
-        {% endfor %}
-      </div>
     </div>
     {% endif %}
 
-    {% if site.data.bio.references %}
-    <div class="row pt-4 align-items-center">
-      <div class="col-lg-3">
-        <h1 class="display-6 text-start m-0">References</h1>
+    {% if site.data.bio.references and site.data.bio.references.size > 0 %}
+    <div class="row py-3 align-items-center">
+      <div class="col-lg-3 mb-2 mb-lg-0">
+        <h2 class="h5 fw-bold tf-resume-section-title m-0">References</h2>
       </div>
-
       <div class="col-lg-9">
         <p class="m-0">
           {% for entry in site.data.bio.references %}
-            {{ entry.name }}
-            {% if entry.reference and entry.reference.size > 0 %}
-              <em>{{ entry.reference }}</em>
-            {% endif %}
+            {{ entry.name }}{% if entry.reference and entry.reference != "" %} <em>{{ entry.reference }}</em>{% endif %}{% unless forloop.last %}, {% endunless %}
           {% endfor %}
         </p>
       </div>
     </div>
     {% endif %}
+
   </div>
-</div>
+</section>

@@ -1,26 +1,73 @@
-<div style="background-color: var(--tf-projects-bg-color)" class="bg-gradient py-3" id="projects">
+{% assign heading_tag = include.heading_tag | default: "h2" %}
+{% if heading_tag == "h1" %}
+  {% assign card_heading_tag = "h2" %}
+{% else %}
+  {% assign card_heading_tag = "h3" %}
+{% endif %}
+{% assign project_pages = site.pages | where: "type", "project" | where_exp: "item", "item.draft != true" | sort: "sort_date", "first" | reverse %}
+
+<section class="tf-projects-section py-5" id="projects">
   <div class="container">
-    <div class="row mb-3">
-      <div class="col-md-6">
-        <h1 class="display-4 text-start">Projects</h1>
+    <div class="d-flex flex-wrap justify-content-between align-items-end gap-2 mb-4">
+      <div>
+        <{{ heading_tag }} class="display-5 fw-bold mb-1">Projects</{{ heading_tag }}>
+        <p class="tf-muted-text mb-0">Research software, computer vision pipelines, and full-stack engineering.</p>
       </div>
+      {% if include.limit and project_pages.size > include.limit %}
+        <a href="{{ site.baseurl }}/projects/" class="btn btn-sm tf-btn-outline fw-semibold">See all {{ project_pages.size }} projects &rarr;</a>
+      {% endif %}
     </div>
 
-    <div class="vstack gap-3">
-      {% assign project_pages = site.pages | where: "type", "project" | sort: "date" | reverse %}
-      {% for page in project_pages %}
-        {% unless page.draft %}
-          {% include projects/project-card.html page=page %}
-        {% endunless %}
-        {% if forloop.index == include.limit %}
+    {% if include.filterable %}
+      {% assign all_labels = "" | split: "" %}
+      {% for p in project_pages %}
+        {% for lbl in p.labels %}
+          {% unless all_labels contains lbl %}
+            {% assign all_labels = all_labels | push: lbl %}
+          {% endunless %}
+        {% endfor %}
+      {% endfor %}
+      {% assign all_labels = all_labels | sort_natural %}
+      <div class="tf-filter-bar mb-4" data-project-filters hidden>
+        <div class="d-flex flex-wrap align-items-center justify-content-between gap-2 mb-2">
+          <span class="small fw-semibold text-uppercase tf-muted-text">Filter by technology</span>
+          <span class="small tf-muted-text" data-project-count aria-live="polite">
+            Showing {{ project_pages.size }} of {{ project_pages.size }} projects
+          </span>
+        </div>
+        <div class="d-flex flex-wrap gap-2" role="group" aria-label="Filter projects by technology">
+          <button type="button" class="btn btn-sm tf-filter-pill active" data-filter="all" aria-pressed="true">
+            All ({{ project_pages.size }})
+          </button>
+          {% for lbl in all_labels %}
+            <button type="button" class="btn btn-sm tf-filter-pill" data-filter="{{ lbl | downcase | escape }}" aria-pressed="false">
+              {{ lbl }}
+            </button>
+          {% endfor %}
+        </div>
+      </div>
+    {% endif %}
+
+    <div class="vstack gap-4" data-project-list>
+      {% for project in project_pages %}
+        {% include projects/project-card.html page=project heading_tag=card_heading_tag %}
+        {% if include.limit and forloop.index == include.limit %}
           {% break %}
         {% endif %}
       {% endfor %}
     </div>
 
-    {% if project_pages.size > include.limit %}
-      <p class="text-center pt-4"><a href="{{ site.baseurl}}/projects/">See all {{ project_pages.size }} projects</a></p>
+    {% if include.filterable %}
+      <div class="text-center py-5 tf-empty-state" data-project-empty hidden>
+        <p class="lead mb-3">No projects match the selected filter.</p>
+        <button type="button" class="btn btn-sm tf-btn-outline" data-filter-reset>Show all projects</button>
+      </div>
     {% endif %}
 
+    {% if include.limit and project_pages.size > include.limit %}
+      <div class="text-center pt-4">
+        <a href="{{ site.baseurl }}/projects/" class="btn btn-primary btn-sm px-4 py-2 fw-semibold">See all {{ project_pages.size }} projects</a>
+      </div>
+    {% endif %}
   </div>
-</div>
+</section>

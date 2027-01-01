@@ -1,0 +1,23 @@
+{%- assign d = include.date | strip -%}
+{%- if d == "Present" or d == "" -%}
+  {{- d -}}
+{%- else -%}
+  {%- assign parts = d | split: "-" -%}
+  {%- assign yr = parts[0] -%}
+  {%- assign mo = parts[1] -%}
+  {%- case mo -%}
+    {%- when "01" -%}Jan {{ yr }}
+    {%- when "02" -%}Feb {{ yr }}
+    {%- when "03" -%}Mar {{ yr }}
+    {%- when "04" -%}Apr {{ yr }}
+    {%- when "05" -%}May {{ yr }}
+    {%- when "06" -%}Jun {{ yr }}
+    {%- when "07" -%}Jul {{ yr }}
+    {%- when "08" -%}Aug {{ yr }}
+    {%- when "09" -%}Sep {{ yr }}
+    {%- when "10" -%}Oct {{ yr }}
+    {%- when "11" -%}Nov {{ yr }}
+    {%- when "12" -%}Dec {{ yr }}
+    {%- else -%}{{ yr }}
+  {%- endcase -%}
+{%- endif -%}

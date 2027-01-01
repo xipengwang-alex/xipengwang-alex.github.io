@@ -1,30 +1,39 @@
 ---
-layout: default
+layout: home
 ---
 
-{% include header.html %}
+<section class="tf-section-page py-5">
+  <div class="container tf-project-detail-container">
+    <h1 class="display-4 fw-bold mb-2">Page Not Found</h1>
+    <p class="lead tf-muted-text mb-4">The page you requested could not be found. Here are some places to explore:</p>
 
-<div class="py-3 py-md-4 py-lg-5">
-  <div class="container">
-    <h1 class="display-4">Page Not Found</h1>
-    <p>Perhaps you were looking for one of the following:</p>
+    <div class="d-flex flex-wrap gap-2 mb-5">
+      <a href="{{ '/' | prepend: site.baseurl }}" class="btn btn-primary btn-sm">Return to Home</a>
+      <a href="{{ '/projects/' | prepend: site.baseurl }}" class="btn btn-sm tf-btn-outline">Browse Projects</a>
+      <a href="{{ '/resume.html' | prepend: site.baseurl }}" class="btn btn-sm tf-btn-outline">View Resume</a>
+    </div>
 
-    <h3>Essays</h3>
-    <ul>
-      {% assign essay_pages = site.pages | where: "type", "essay" | sort: "date" | reverse %}
-      {% for page in essay_pages %}
-      <li><a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a></li>
-      {% endfor %}
-    </ul>
+    {% assign essay_pages = site.pages | where: "type", "essay" | where_exp: "item", "item.draft != true" | sort: "date" | reverse %}
+    {% if essay_pages.size > 0 %}
+      <h2 class="h4 fw-semibold mb-3">Essays</h2>
+      <ul class="mb-4">
+        {% for item in essay_pages %}
+          <li class="mb-1"><a href="{{ site.baseurl }}{{ item.url }}">{{ item.title }}</a></li>
+        {% endfor %}
+      </ul>
+    {% endif %}
 
-    <h3>Projects</h3>
-    <ul>
-      {% assign project_pages = site.pages | where: "type", "project" | sort: "title" %}
-      {% for page in project_pages %}
-      <li><a href="{{ site.baseurl }}{{ page.url }}">{{ page.title }}</a></li>
-      {% endfor %}
-    </ul>
+    {% assign project_pages = site.pages | where: "type", "project" | where_exp: "item", "item.draft != true" | sort: "sort_date", "first" | reverse %}
+    {% if project_pages.size > 0 %}
+      <h2 class="h4 fw-semibold mb-3">Projects</h2>
+      <ul class="list-unstyled">
+        {% for item in project_pages %}
+          <li class="mb-2">
+            <a href="{{ site.baseurl }}{{ item.url }}" class="fw-medium">{{ item.title }}</a>
+            {% if item.date %}<span class="small tf-muted-text ms-2">({{ item.date }})</span>{% endif %}
+          </li>
+        {% endfor %}
+      </ul>
+    {% endif %}
   </div>
-</div>
-
-{% include footer.html %}
+</section>

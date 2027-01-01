@@ -6,11 +6,25 @@
     "email": "wang4706@purdue.edu",
     "phone": "949-485-9150",
     "website": "https://xipengwang-alex.github.io",
-    "summary": "Hi! I'm a Senior Undergraduate Researcher at Purdue University dual majoring Computer Science (with a concentration in Machine Intelligence) and Game Development.",
-    "location": { "address": "", "postalCode": "47906", "city": "West Lafayette", "countryCode": "USA", "region": "Indiana" },
+    "summary": "Hi! I'm a Senior Undergraduate Researcher at Purdue University dual majoring in Computer Science (with a concentration in Machine Intelligence) and Game Development.",
+    "location": {
+      "address": "",
+      "postalCode": "47906",
+      "city": "West Lafayette",
+      "countryCode": "USA",
+      "region": "Indiana"
+    },
     "profiles": [
-      { "network": "github", "username": "xipengwang-alex", "url": "http://github.com/xipengwang-alex" },
-      { "network": "linkedin", "username": "xipeng-wang-6407b3232", "url": "http://linkedin.com/in/xipengwang-alex/" }
+      {
+        "network": "github",
+        "username": "xipengwang-alex",
+        "url": "https://github.com/xipengwang-alex"
+      },
+      {
+        "network": "linkedin",
+        "username": "xipengwang-alex",
+        "url": "https://www.linkedin.com/in/xipengwang-alex/"
+      }
     ]
   },
   "interests": [
@@ -22,90 +36,158 @@
   ],
   "skills": [
     {
-      "name": "Languages and Frameworks",
-      "keywords": [ "C", "C++", "Java", "Python", "R", "SQL", "OpenCV", "Scikit-learn", "PyTorch", "TensorFlow" ]
+      "name": "Programming Languages",
+      "keywords": [
+        "Python",
+        "Java",
+        "C",
+        "C++",
+        "SQL",
+        "JavaScript",
+        "HTML",
+        "CSS",
+        "R",
+        "Shell/Bash"
+      ]
     },
     {
-      "name": "Toolsets/OS",
-      "keywords": [ "Unix/Bash", "Git" ]
+      "name": "Tools & Frameworks",
+      "keywords": [
+        "OpenCV",
+        "TensorFlow",
+        "PyTorch",
+        "Scikit-learn",
+        "Git",
+        "React",
+        "PostgreSQL",
+        "MongoDB",
+        "Node.js",
+        "Express.js",
+        "Flask",
+        "Unreal Engine",
+        "Autodesk Maya"
+      ]
     }
   ],
   "education": [
     {
-      "institution": "University of Hawaii, Honolulu, HI",
-      "area": "Computer Science (expected Spring, 2018)",
-      "studyType": "B.S.",
-      "startDate": "2013-09-01",
-      "endDate": "Present",
+      "institution": "Purdue University - West Lafayette",
+      "area": "Dual Major in Computer Science & Game Development and Design",
+      "studyType": "Bachelor of Science (B.S.)",
+      "startDate": "2020-05",
+      "endDate": "2024-12",
+      "gpa": "3.61/4.0",
       "courses": [
+        "Analysis of Algorithms",
+        "Artificial Intelligence",
+        "Data Mining & Machine Learning",
+        "Robotics",
+        "Systems Programming",
+        "Information Systems",
+        "Data Structures and Algorithms",
+        "Computer Architecture",
+        "Programming in C"
       ]
     }
   ],
   "work": [
     {
-      "company": "UH Manoa Board of Publications",
-      "position": "Web Developer",
+      "company": "Purdue Data Mine",
+      "position": "Front-end Developer",
       "website": "",
-      "startDate": "2015-08-01",
+      "startDate": "2023-08",
       "endDate": "Present",
-      "summary": "Head of online presence for Ka Leo",
+      "summary": "",
       "highlights": [
-        "Maintain, update, and oversee official college newspaper website",
-        "Drive, design and build student-community projects for UH Manoa"
+        "Contractor on a Beck's Hybrids breeding project, working on front-end development with the breeding team"
       ]
     },
     {
-      "company": "UH Information Technology Services",
-      "position": "Help Desk Consultant",
-      "website": "http://www.hawaii.edu/its/",
-      "startDate": "2015-01-01",
-      "endDate": "2016-03-15",
+      "company": "Purdue Data Mine",
+      "position": "Software Developer, Resume Viewer",
+      "website": "https://resumes.the-examples-book.com",
+      "startDate": "2023-08",
+      "endDate": "Present",
       "summary": "",
       "highlights": [
-        "Troubleshoot software, hardware and networking issues over the phone",
-        "Answer phone and email responses to the ITS Help Desk"
+        "Led the development of the Resume Viewer for Purdue's Data Mine Program, crafting a Full Stack solution to provide recruiters with an intuitive platform to peruse and filter through hundreds of student profiles",
+        "Employed a robust tech stack comprising MongoDB, Node.js, Express.js for back-end, and React for front-end",
+        "Collaborated closely with a team of UX designers, significantly enhancing the overall user experience"
+      ]
+    },
+    {
+      "company": "Jain Research Lab",
+      "position": "Undergraduate Research Fellow",
+      "website": "",
+      "startDate": "2023-05",
+      "endDate": "Present",
+      "summary": "",
+      "highlights": [
+        "Developed a high-fidelity SAE Level III autonomous vehicle simulator in Unreal Engine 5, facilitating data collection for human subject experiments and cognitive state modeling through controlled driving scenarios",
+        "Designed a modular framework for swift setup of experimental trials, granting researchers full creative control",
+        "Collaborated with PhD students on experiment design, solving complex challenges to meet research objectives"
       ]
     }
   ],
-  "volunteer": [
+  "projects": [
     {
-      "organization": "Center for Renewable Energy and Island Sustainability",
-      "website": "http://manoa.hawaii.edu/reis",
-      "position": "Software Developer",
-      "startDate": "2016-01-01",
-      "endDate": "Present",
-      "summary": "Lead developer for weather sensing project",
+      "organization": "Purdue University",
+      "position": "Software Developer, Lets-Ride Project",
+      "website": "https://github.com/leederek12/Lets-Ride",
+      "startDate": "2022-08",
+      "endDate": "2022-12",
+      "summary": "",
       "highlights": [
-        "Design firmware for distributed weather sensor network",
-        "Maintain custom data collection and storage infrastructure"
+        "Released a platform hosting NFL data analytics, providing match predictions, player statistics, and team rankings",
+        "Utilized PostgreSQL, Flask, Node.js, and React to create a user-friendly interface for real-time data management and designed a comprehensive relational database schema, optimizing data relations and performance",
+        "Devised a prediction algorithm using current and past seasons' performance, providing insights for future games"
       ]
     },
     {
-      "organization": "",
+      "organization": "Purdue Data Mine",
+      "position": "Undergraduate Computer Vision Researcher",
       "website": "",
-      "position": "Professional organization involvement",
-      "startDate": "",
-      "endDate": "",
+      "startDate": "2022-08",
+      "endDate": "2023-05",
       "summary": "",
       "highlights": [
-        "Chair, ACM Manoa, 2016-Present",
-        "Member, IEEE Student Branch, 2014-Present",
-        "Webmaster/IT Officer, IEEE Student Branch, UH Manoa, 2012-2013"
+        "Developed a real-time Computer Vision aided application for pet identification and health diagnostics for Elanco",
+        "Designed and implemented a robust deep neural network for accurate pose estimation and classification",
+        "Employed a mix of transfer learning and data augmentation to optimize the performance of an object detection model by 23%, enabling accurate breed classification and enhancing the generalizability"
+      ]
+    },
+    {
+      "organization": "Purdue RoboMasters",
+      "position": "Undergraduate Computer Vision Researcher",
+      "website": "https://github.com/xipengwang-alex/synthetic-armorplate",
+      "startDate": "2022-08",
+      "endDate": "2023-05",
+      "summary": "",
+      "highlights": [
+        "Led the development of a photo-realistic synthetic data generation pipeline for object detection models, providing a cost-effective and scalable solution to the challenge of data acquisition",
+        "Utilized feedback loops to pinpoint model deficits in edge cases, generating enhanced targeted data",
+        "Improved model performance by 20% and accelerated training cycles, enhancing generalizability and robustness"
+      ]
+    },
+    {
+      "organization": "Purdue ACM SIGBots",
+      "position": "PROS Kernel Developer",
+      "website": "",
+      "startDate": "2022-08",
+      "endDate": "Present",
+      "summary": "",
+      "highlights": [
+        "Maintained the PROS software, providing a stable and powerful platform for global developers",
+        "Enabled efficient coding and optimization for competition robots while ensuring close-to-hardware control"
       ]
     }
   ],
   "awards": [
     {
-      "title": "B+ Scholarship",
-      "date": "2013-Present",
-      "awarder": "State of Hawaii",
-      "summary": "Scholarships awarded to incoming freshmen and continuing students who complete a rigorous high school curriculum with a minimum overall GPA of 3.0 at a Hawai'i public school."
-    },
-    {
-      "title": "First place",
-      "date": "2015",
-      "awarder": "University of Hawaii Micromouse Competition",
-      "summary": "My team won first place in 2015.  See my portfolio site for more details."
+      "title": "Dean's List & Semester Honors",
+      "date": "2020 – Present",
+      "awarder": "Purdue University",
+      "summary": ""
     }
   ],
   "references": [
